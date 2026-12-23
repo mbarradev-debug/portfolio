@@ -1,0 +1,31 @@
+/* Each color is light-dark(light theme, dark theme). The theme follows the system unless data-theme is set. */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f3e6cf, #0b1220);
+  --ink: light-dark(#1d2835, #ece5d6);
+  --muted: light-dark(#4d545e, #b7c1ce);
+  --red: light-dark(#a3271c, #ec9486);
+  --sun: light-dark(#d8392b, #f2c87a);
+  --cream: #f4ead8;
+  --blue: light-dark(#21446a, #24507a);
+
+  --ridge-far: light-dark(#a4b1bd, #8fb0c9);
+  --ridge-mid: light-dark(#7b91a8, #5f8aae);
+  --ridge-near: light-dark(#45678b, #3d6b94);
+
+  --button: light-dark(#1f3c5c, #ece5d6);
+  --on-button: light-dark(#f7eedd, #141f30);
+  --dot: light-dark(#21446a, #8fb0c9);
+  --dot-soft: light-dark(#7b91a8, #5f8aae);
+  --dot-off: light-dark(#e6d8bf, #141d2c);
+  --icon: light-dark(#21446a, #c3d5e3);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
