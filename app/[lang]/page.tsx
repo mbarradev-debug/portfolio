@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/home/closing";
+import { Extension } from "@/components/home/extension";
 import { Hero } from "@/components/home/hero";
+import { Pulso } from "@/components/home/pulso";
 import { JsonLd } from "@/components/seo/json-ld";
 import { contentFor } from "@/content";
 import { hasLocale, route } from "@/lib/i18n";
@@ -32,6 +34,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <JsonLd data={personJsonLd(contentFor(lang), lang)} />
       <Hero />
+      <Pulso />
+      <Extension />
       <Closing />
     </>
   );
