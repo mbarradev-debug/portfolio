@@ -51,7 +51,7 @@ npm run build       # production build; fails if a language is missing a string
 
 ## Workflow
 
-- One issue, one branch, one pull request. Version 1.0 work targets `release/v1.0`; urgent security fixes target `main`.
+- One issue, one branch, one pull request. Pull requests target `main`.
 - Every push to `main` deploys to production, so nothing goes there without the four checks passing.
 - Never force-push or rewrite history.
 
@@ -59,9 +59,11 @@ npm run build       # production build; fails if a language is missing a string
 
 - Content: `content/es.ts`, `content/en.ts` and `content/shared.ts` (untranslated data). Components never hold copy.
 - Link only to public GitHub repositories (Pulso, Tasklane, linear-issue-to-pr). If one becomes private, remove its link.
-- Errors: `app/global-error.tsx` covers failures of the root layout (inline styles, no Chakra or dictionaries). `app/[lang]/error.tsx` is a Client Component; its copy comes from the dictionary through `ErrorCopyProvider` (set in `app/[lang]/layout.tsx`). Client-only features that can fail (the WebGL hero) get their own boundary with `catchError` from `next/error`, so a failure never takes the whole page down.
-- Responsive: no horizontal scroll from 320px up (WCAG 1.4.10). Chakra's `sm` breakpoint is 480px.
-- Motion: every animation respects `prefers-reduced-motion` (global rule in `lib/theme.ts`, `MotionConfig reducedMotion="user"`, `usePrefersReducedMotion` for the 3D scene). Timings come from `lib/motion.ts`.
+- Errors: `app/global-error.tsx` covers failures of the root layout (inline styles, no dictionaries). `app/[lang]/error.tsx` is a Client Component; its copy comes from the dictionary through `ErrorCopyProvider` (set in `app/[lang]/layout.tsx`).
+- Responsive: no horizontal scroll from 320px up (WCAG 1.4.10). The layout has one breakpoint, 820px.
+- Motion: every animation respects `prefers-reduced-motion`: CSS ones go inside `@media (prefers-reduced-motion: no-preference)`, and the ridge checks it before moving.
+- Styles: plain CSS in `styles/`, one file per area, with the variables of `styles/tokens.css`. No hex colors in components, except the share images and `app/global-error.tsx`, which can't read them. No unused rules.
+- Live data: the hero never shows an error or a gap. `lib/pulso-api.ts` falls back to `lib/pulso-saved.json`, with its date.
 
 ## Every text exists in both languages
 
