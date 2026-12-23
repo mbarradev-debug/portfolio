@@ -107,6 +107,30 @@ describe("dictionaries", () => {
     expect(content.home.closing.copyright).toContain("{year}");
   });
 
+  it.each([
+    ["es", es],
+    ["en", en],
+  ] as const)("every # link in %s has its section", (locale, content) => {
+    const { projects, experience, tools, closing } = content.home;
+    const ids = [projects.id, experience.id, tools.id, closing.id];
+    const anchors = hrefs(content).filter((href) => href.includes("#"));
+    expect(anchors.length).toBeGreaterThan(0);
+    for (const href of anchors) {
+      const [path, id] = href.split("#");
+      expect(["", `/${locale}`], href).toContain(path);
+      expect(ids, href).toContain(id);
+    }
+  });
+
+  it("every page linked from the site exists", () => {
+    const pages = [...hrefs(es), ...hrefs(en)]
+      .filter((href) => href.startsWith("/") && !href.endsWith(".pdf"))
+      .map((href) => href.split("#")[0].replace(/^\/(es|en)/, ""));
+    for (const page of new Set(pages)) {
+      expect(existsSync(join(process.cwd(), "app/[lang]", page, "page.tsx")), page).toBe(true);
+    }
+  });
+
   it("download each language's own CV", () => {
     for (const [locale, content] of [["es", es], ["en", en]] as const) {
       const pdfs = hrefs(content).filter((href) => href.endsWith(".pdf"));

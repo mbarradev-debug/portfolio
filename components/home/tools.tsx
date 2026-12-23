@@ -6,6 +6,8 @@ export async function Tools() {
   const { tools } = (await getContent()).home;
   return (
     <section id={tools.id}>
+      {/* Former anchor of this section: old links keep working. */}
+      <span id="stack" />
       <div className="wide">
         <h2 className="section-title">{tools.heading}</h2>
         <dl className="tools">
