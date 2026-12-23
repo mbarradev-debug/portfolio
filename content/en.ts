@@ -46,7 +46,7 @@ export const en = {
     },
     ridge: {
       sliderLabel: "Chile's observed dollar rate in {year}, day by day",
-      dollar: "US dollar in pesos",
+      dollar: "US dollar",
       uf: "UF",
       ufOn: "UF, {date}",
       note: [
