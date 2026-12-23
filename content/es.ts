@@ -206,7 +206,8 @@ export const es = {
     lang: "es",
     title: "Miguel Barra · Desarrollador full stack",
     description:
-      "Desarrollador full stack en Santiago de Chile, con 4 años creando aplicaciones web en producción con React, Next.js, TypeScript y Node.js.",
+      "Soy desarrollador full stack en Santiago de Chile. Trabajo con Next.js, NestJS y PostgreSQL. Aquí están mis proyectos, mi experiencia y mi CV.",
+    degree: "Ingeniero en Computación e Informática",
     footer: "© {year} Miguel Barra. Todos los derechos reservados.",
     themeToggleLabel: "Cambiar tema",
     menuLabel: "Abrir menú",

@@ -208,6 +208,8 @@ export interface Content {
     lang: "es" | "en";
     title: string;
     description: string;
+    /** University degree, for the structured data. */
+    degree: string;
     /** "{year}" is replaced with the current year at build time. */
     footer: string;
     themeToggleLabel: string;
