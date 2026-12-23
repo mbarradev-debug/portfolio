@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { CaseFooter } from "@/components/pulso/case-footer";
 import { CaseHeader } from "@/components/pulso/case-header";
 import { Decision, Problem, Result, Screenshots } from "@/components/pulso/case-body";
+import { Box } from "@chakra-ui/react";
+import { Providers } from "@/components/providers";
 import { Screenshot } from "@/components/ui/screenshot";
 import { Section } from "@/components/ui/section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -40,7 +42,9 @@ export default async function PulsoPage({ params }: PageProps<"/[lang]/projects/
   const content = await getContent();
   const { pulsoCase } = content;
   return (
-    <>
+    // The previous design, until this page moves to the new one.
+    <Providers>
+      <Box maxW="768px" mx="auto" px="16px" pt="80px">
       <JsonLd data={pulsoJsonLd(content, lang)} />
       <Section reveal={false} pt="48px">
         <CaseHeader />
@@ -54,6 +58,7 @@ export default async function PulsoPage({ params }: PageProps<"/[lang]/projects/
       <Result />
       <Screenshots />
       <CaseFooter />
-    </>
+      </Box>
+    </Providers>
   );
 }
