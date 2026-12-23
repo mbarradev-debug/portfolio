@@ -231,3 +231,10 @@
     }
   }
 }
+
+/* Without JavaScript the button can't turn anything off. */
+@media (scripting: none) {
+  .system .button {
+    display: none;
+  }
+}
