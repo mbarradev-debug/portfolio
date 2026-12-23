@@ -15,7 +15,7 @@ export async function Header() {
           </AppLink>
         ))}
       </nav>
-      <LanguageSwitcher current={site.lang} label={site.languageSwitcher.label} />
+      <LanguageSwitcher current={site.lang} label={site.languageLabel} />
       <ThemeToggle toLight={themeToLight} toDark={themeToDark} />
     </header>
   );

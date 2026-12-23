@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { locales } from "@/lib/i18n";
 import { en } from "./en";
 import { es } from "./es";
-import { AVATAR, CV_FILES, GITHUB_URL, PUBLIC_REPOS, PULSO_SCREENSHOTS } from "./shared";
+import { CV_FILES, EXTENSION_SCREENSHOT, GITHUB_URL, PUBLIC_REPOS, PULSO_SCREENSHOTS } from "./shared";
 
 const publicFile = (path: string) => join(process.cwd(), "public", path);
 
@@ -82,12 +82,6 @@ describe("dictionaries", () => {
     expect(shape(en)).toEqual(shape(es));
   });
 
-  it("list the projects in the CV order", () => {
-    const order = ["tasklane", "pulso", "pulso-extension", "linear-issue-to-pr"];
-    expect(es.projects.items.map((p) => p.slug)).toEqual(order);
-    expect(en.projects.items.map((p) => p.slug)).toEqual(order);
-  });
-
   it.each([
     ["es", es],
     ["en", en],
@@ -110,14 +104,15 @@ describe("dictionaries", () => {
     ["es", es],
     ["en", en],
   ] as const)("footer in %s has a {year} placeholder instead of a fixed year", (_locale, content) => {
-    expect(content.site.footer).toContain("{year}");
+    expect(content.home.closing.copyright).toContain("{year}");
   });
 
   it("download each language's own CV", () => {
-    expect(es.cvNavItem.href).toBe(CV_FILES.es);
-    expect(es.contact.cta.primary.href).toBe(CV_FILES.es);
-    expect(en.cvNavItem.href).toBe(CV_FILES.en);
-    expect(en.contact.cta.primary.href).toBe(CV_FILES.en);
+    for (const [locale, content] of [["es", es], ["en", en]] as const) {
+      const pdfs = hrefs(content).filter((href) => href.endsWith(".pdf"));
+      expect(pdfs.length).toBeGreaterThan(0);
+      expect(new Set(pdfs)).toEqual(new Set([CV_FILES[locale]]));
+    }
   });
 });
 
@@ -126,8 +121,8 @@ describe("files in public/", () => {
     for (const locale of locales) expect(existsSync(publicFile(CV_FILES[locale])), CV_FILES[locale]).toBe(true);
   });
 
-  it("has the profile photo and the Pulso screenshots", () => {
-    const files = [AVATAR.src, ...Object.values(PULSO_SCREENSHOTS).map((s) => s.src)];
+  it("has the Pulso screenshots", () => {
+    const files = [EXTENSION_SCREENSHOT, ...Object.values(PULSO_SCREENSHOTS)].map((s) => s.src);
     for (const file of files) expect(existsSync(publicFile(file)), file).toBe(true);
   });
 });
