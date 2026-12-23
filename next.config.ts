@@ -12,21 +12,28 @@ const isDev = process.env.NODE_ENV === "development";
 const servedOverHttps = process.env.VERCEL === "1";
 
 /**
+ * vercel.live is the comments toolbar that Vercel injects in preview
+ * deployments only, so production doesn't allow any of its domains.
+ */
+const isPreview = process.env.VERCEL_ENV === "preview";
+const onPreview = (sources: string) => (isPreview ? ` ${sources}` : "");
+
+/**
  * Content Security Policy without nonces: nonces would force every page to
  * render per request, and the site is fully static. 'unsafe-inline' covers
  * Next's inline bootstrap scripts, the next-themes script and Emotion's
- * inline <style> tags. vercel.live is Vercel's preview toolbar/comments.
+ * inline <style> tags.
  * Vercel Analytics and Speed Insights load from /_vercel/* in production
  * ('self'); in development they load debug scripts from va.vercel-scripts.com.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://vercel.live${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
+  `script-src 'self' 'unsafe-inline'${onPreview("https://vercel.live")}${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data: https://vercel.live https://vercel.com",
-  "font-src 'self' https://vercel.live https://assets.vercel.com",
-  "connect-src 'self' https://vercel.live wss://ws-us3.pusher.com",
-  "frame-src https://vercel.live",
+  `img-src 'self' blob: data:${onPreview("https://vercel.live https://vercel.com")}`,
+  `font-src 'self'${onPreview("https://vercel.live https://assets.vercel.com")}`,
+  `connect-src 'self'${onPreview("https://vercel.live wss://ws-us3.pusher.com")}`,
+  isPreview ? "frame-src https://vercel.live" : "frame-src 'none'",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
