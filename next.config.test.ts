@@ -37,4 +37,16 @@ describe("Content-Security-Policy", () => {
     vi.stubEnv("VERCEL", "");
     expect(await csp()).not.toContain("upgrade-insecure-requests");
   });
+
+  it("allows no third-party domain in production", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await csp()).not.toMatch(/https?:|wss?:/);
+  });
+
+  it("allows Vercel's comments toolbar in preview deployments", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(await csp()).toContain("frame-src https://vercel.live");
+  });
 });
