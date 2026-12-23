@@ -36,7 +36,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Commands
 
-All verified with Node 26 / npm 11:
+Node 24 (`.nvmrc`), the same version Vercel uses:
 
 ```bash
 npm ci              # install from the lockfile
@@ -47,7 +47,7 @@ npm test            # Vitest, *.test.ts next to the code they cover
 npm run build       # production build; fails if a language is missing a string
 ```
 
-`lint`, `typecheck`, `test` and `build` must pass before every commit. Never disable lint rules, use `any` or `@ts-ignore`, or delete tests to make them pass.
+`lint`, `typecheck`, `test` and `build` must pass before every commit. GitHub Actions runs the same four on every pull request (`.github/workflows/ci.yml`). Never disable lint rules, use `any` or `@ts-ignore`, or delete tests to make them pass.
 
 ## Workflow
 
