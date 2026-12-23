@@ -1,3 +1,5 @@
+import type { Tool } from "./types";
+
 /** Data that is the same in every language: contact handles, URLs, files. */
 
 export const EMAIL = "mbarrarios.8080@gmail.com";
@@ -5,6 +7,15 @@ export const GITHUB_URL = "https://github.com/mbarradev-debug";
 export const LINKEDIN_URL = "https://linkedin.com/in/miguelbarrarios";
 export const PULSO_SITE_URL = "https://pulso-cyan-zeta.vercel.app";
 export const PULSO_PATH = "/projects/pulso";
+export const CHROME_STORE_URL = "https://chromewebstore.google.com/detail/opakpmmcepebnccjjkhkgioopeadgihp";
+export const FIREFOX_ADDON_URL = "https://addons.mozilla.org/firefox/addon/pulso-uf-y-d%C3%B3lar/";
+
+/** The only repositories the site may link to: they are public. */
+export const PUBLIC_REPOS = {
+  pulso: `${GITHUB_URL}/pulso`,
+  tasklane: `${GITHUB_URL}/tasklane`,
+  skill: `${GITHUB_URL}/linear-issue-to-pr`,
+} as const;
 
 /** Proper name, never translated. Used in structured data (alumniOf). */
 export const UNIVERSITY = "Universidad Andrés Bello";
@@ -57,3 +68,33 @@ export const STACK_ALSO = [
   "Flutter",
   "Ionic",
 ] as const;
+
+/** Tools whose name is the same in both languages, in the order of the approved design. */
+export const TOOLS_BASE: readonly Tool[] = [
+  { icon: "typescript", label: "TypeScript" },
+  { icon: "react", label: "React" },
+  { icon: "nextjs", label: "Next.js" },
+  { icon: "nodejs", label: "Node.js" },
+  { icon: "nestjs", label: "NestJS" },
+  { icon: "postgresql", label: "PostgreSQL" },
+  { icon: "docker", label: "Docker" },
+];
+
+export const TOOLS_ALSO: readonly Tool[] = [
+  { icon: "angular", label: "Angular" },
+  { icon: "python", label: "Python" },
+  { icon: "flask", label: "Flask" },
+  { icon: "flutter", label: "Flutter" },
+  { icon: "jquery", label: "jQuery" },
+  { icon: "oracle", label: "Oracle PL/SQL" },
+  { icon: "supabase", label: "Supabase" },
+  { icon: "firebase", label: "Firebase" },
+  { icon: "azure", label: "Azure" },
+];
+
+export const TOOLS_DELIVERY: readonly Tool[] = [
+  { icon: "vitest", label: "Vitest" },
+  { icon: "playwright", label: "Playwright" },
+  { icon: "githubActions", label: "GitHub Actions" },
+  { icon: "vercel", label: "Vercel" },
+];

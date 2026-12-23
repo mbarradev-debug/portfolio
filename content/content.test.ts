@@ -1,10 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { locales } from "@/lib/i18n";
 import { en } from "./en";
 import { es } from "./es";
-import { AVATAR, CV_FILES, GITHUB_URL, PULSO_SCREENSHOTS } from "./shared";
+import { AVATAR, CV_FILES, GITHUB_URL, PUBLIC_REPOS, PULSO_SCREENSHOTS } from "./shared";
 
 const publicFile = (path: string) => join(process.cwd(), "public", path);
 
@@ -28,6 +28,55 @@ function hrefs(value: unknown): string[] {
   return [];
 }
 
+/** Every visible string, with the pieces of a rich text joined as they are read. */
+function texts(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) {
+    const rich = value.some((item) => item && typeof item === "object" && "text" in item);
+    if (rich) return [value.map((item) => (typeof item === "string" ? item : item.text)).join("")];
+    return value.flatMap(texts);
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) => (["href", "icon", "id"].includes(key) ? [] : texts(item)));
+  }
+  return [];
+}
+
+describe("approved copy", () => {
+  // Tags become nothing (inline) or a space (<br>), so the text reads as in the browser.
+  const reference = readFileSync(join(process.cwd(), "references/v1/index.html"), "utf8")
+    .replace(/data:[^"')]+/g, "")
+    .replace(/<br>/g, "\n")
+    .replace(/<\/?(a|b|i|span)\b[^>]*>/g, "");
+
+  /** Only in the site: the date of stored data when the API fails. */
+  const onlyInSite = [es.home.ridge.ufOn];
+
+  it("in Spanish matches the approved design word for word", () => {
+    const missing = texts(es.home)
+      .filter((text) => !onlyInSite.includes(text))
+      .map((text) => text.replace("{year}", "2026"))
+      .filter((text) => !reference.includes(text));
+    expect(missing).toEqual([]);
+  });
+
+  it.each([
+    ["es", es, /748 instalaciones en Chrome del 11\/11 al 9\/12 de 2026/],
+    ["en", en, /748 installs on Chrome from Nov 11 to Dec 9, 2026/],
+  ] as const)("in %s gives the installs figure with its period", (_locale, content, figure) => {
+    expect(content.home.hero.lead).toMatch(figure);
+    expect(content.home.extension.installs.label).toMatch(/Chrome.*2026/);
+  });
+
+  it.each([
+    ["es", es],
+    ["en", en],
+  ] as const)("in %s has no phone number", (_locale, content) => {
+    expect(hrefs(content).filter((href) => /^(tel|sms|https:\/\/wa\.me)/.test(href))).toEqual([]);
+    expect(texts(content).filter((text) => /(\+?56[\s-]?)?9[\s-]?\d{4}[\s-]?\d{4}/.test(text))).toEqual([]);
+  });
+});
+
 describe("dictionaries", () => {
   it("have the same structure in Spanish and English", () => {
     expect(shape(en)).toEqual(shape(es));
@@ -42,9 +91,10 @@ describe("dictionaries", () => {
   it.each([
     ["es", es],
     ["en", en],
-  ] as const)("don't link to repositories in %s (they are private)", (_locale, content) => {
+  ] as const)("link only to public repositories in %s", (_locale, content) => {
     const repoLinks = hrefs(content).filter((href) => href.startsWith(`${GITHUB_URL}/`));
-    expect(repoLinks).toEqual([]);
+    const allowed: string[] = Object.values(PUBLIC_REPOS);
+    expect(repoLinks.filter((href) => !allowed.includes(href))).toEqual([]);
   });
 
   it.each([
