@@ -50,9 +50,9 @@ export const en = {
       uf: "UF",
       ufOn: "UF, {date}",
       note: [
-        "The ridge is the dollar rate in {year}, with data from ",
+        "The ridge is the {year} dollar rate, from ",
         { text: "the Pulso API", href: PULSO_SITE_URL },
-        ", which I built. Slide along it.",
+        ", which I built. Slide it.",
       ],
     },
     projects: { id: "projects", heading: "Projects" },
