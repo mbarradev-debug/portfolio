@@ -152,6 +152,12 @@
   min-height: 6.8em;
 }
 
+@media (max-width: 359px) {
+  .system [aria-live] {
+    min-height: 8.5em;
+  }
+}
+
 .system[data-state="off"] .auth {
   fill: var(--dot-off);
   stroke: var(--muted);
