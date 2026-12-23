@@ -104,8 +104,8 @@ export const es = {
       },
       toggle: { on: "Apagar autenticación", off: "Encender autenticación" },
       result: {
-        on: "Puedes iniciar sesión, ver y crear tareas, y asignarlas por correo.",
-        off: "Con la sesión abierta sigues viendo y creando tareas. Asignar una por correo responde 503 en 3 s, y nadie puede iniciar sesión.",
+        on: "En la web inicias sesión, ves tus tareas y creas otras. Asignarlas por correo se hace por la API.",
+        off: "En la web, con la sesión abierta sigues viendo y creando tareas, pero nadie puede iniciar sesión. En la API, asignar una por correo responde 503 en 3 s.",
       },
     },
     skill: {

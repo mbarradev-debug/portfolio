@@ -105,8 +105,8 @@ export const en = {
       },
       toggle: { on: "Turn off authentication", off: "Turn on authentication" },
       result: {
-        on: "You can sign in, see and create tasks, and assign them by email.",
-        off: "If you're already signed in, you can still see and create tasks. Assigning one by email returns 503 within 3 s, and nobody can sign in.",
+        on: "On the web, you can sign in, see your tasks and create new ones. Assigning them by email is done through the API.",
+        off: "On the web, if you're already signed in, you can still see and create tasks, but nobody can sign in. In the API, assigning one by email returns 503 within 3 s.",
       },
     },
     skill: {

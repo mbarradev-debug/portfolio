@@ -49,8 +49,11 @@ describe("approved copy", () => {
     .replace(/<br>/g, "\n")
     .replace(/<\/?(a|b|i|span)\b[^>]*>/g, "");
 
-  /** Only in the site: the date of stored data when the API fails. */
-  const onlyInSite = [es.home.ridge.ufOn];
+  /**
+   * Only in the site: the date of stored data when the API fails, and what Tasklane does
+   * on the web and through the API, corrected after the design was approved.
+   */
+  const onlyInSite = [es.home.ridge.ufOn, es.home.tasklane.result.on, es.home.tasklane.result.off];
 
   it("in Spanish matches the approved design word for word", () => {
     const missing = texts(es.home)
