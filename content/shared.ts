@@ -34,10 +34,13 @@ export const AVATAR = { src: "/avatar.png" } as const;
 
 /** Screenshot files and sizes; only the alt text is translated. */
 export const PULSO_SCREENSHOTS = {
-  main: { src: "/pulso-dashboard.png", width: 1472, height: 800 },
-  chart: { src: "/pulso-historical-chart.png", width: 1080, height: 660 },
-  converter: { src: "/pulso-converter.png", width: 1080, height: 660 },
+  main: { src: "/pulso-dashboard.png", width: 2208, height: 1200 },
+  chart: { src: "/pulso-historical-chart.png", width: 1080, height: 736 },
+  converter: { src: "/pulso-converter.png", width: 1080, height: 736 },
 } as const;
+
+/** Popup of the browser extension. */
+export const EXTENSION_SCREENSHOT = { src: "/pulso-extension.png", width: 336, height: 700 } as const;
 
 /** Technologies are proper names: identical in both languages. */
 export const STACK_CURRENT = [
