@@ -1,18 +1,18 @@
-import { Box } from "@chakra-ui/react";
+import { MAIN_ID } from "@/components/layout/main-id";
 import { getContent } from "@/content";
 
-export async function Footer() {
-  const { site } = await getContent();
+/** Blue bar at the end of a page. The home page adds a personal note. */
+export async function Footer({ note }: { note?: string }) {
+  const { closing } = (await getContent()).home;
   return (
-    <Box
-      as="footer"
-      mt="56px"
-      pb="32px"
-      textAlign="center"
-      fontSize="14px"
-      color="fg.muted"
-    >
-      {site.footer.replace("{year}", String(new Date().getFullYear()))}
-    </Box>
+    <footer className="footer">
+      <div className="wide">
+        {note && <p>{note}</p>}
+        <p>
+          {closing.copyright.replace("{year}", String(new Date().getFullYear()))}{" "}
+          <a href={`#${MAIN_ID}`}>{closing.backToTop}</a>
+        </p>
+      </div>
+    </footer>
   );
 }

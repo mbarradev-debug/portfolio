@@ -3,30 +3,31 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
-import { Box } from "@chakra-ui/react";
 import { ErrorCopyProvider } from "@/components/layout/error-copy";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { Header } from "@/components/layout/header";
 import { MAIN_ID } from "@/components/layout/main-id";
-import { SkipLink } from "@/components/layout/skip-link";
-import { Providers } from "@/components/providers";
 import { contentFor } from "@/content";
 import { hasLocale, locales } from "@/lib/i18n";
 import { baseOpenGraph, twitterCard } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site-url";
+import { themeScript } from "@/lib/theme-script";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/header.css";
+import "@/styles/hero.css";
+import "@/styles/projects.css";
+import "@/styles/experience.css";
+import "@/styles/case.css";
+import "@/styles/closing.css";
 
-/**
- * M PLUS Rounded 1c, self-hosted as its Latin subset (see app/fonts/OFL.txt).
- * next/font/google preloaded all ~240 unicode-range slices of this Japanese
- * font (3.2 MB); headings only use weights 700 and 800 and Latin text.
- */
-const mPlusRounded = localFont({
+/** Zen Kaku Gothic New, self-hosted as its Latin subset (license in app/fonts/). */
+const kaku = localFont({
   src: [
-    { path: "../fonts/m-plus-rounded-1c-700-latin.woff2", weight: "700", style: "normal" },
-    { path: "../fonts/m-plus-rounded-1c-800-latin.woff2", weight: "800", style: "normal" },
+    { path: "../fonts/zen-kaku-gothic-new-400-latin.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/zen-kaku-gothic-new-500-latin.woff2", weight: "500", style: "normal" },
   ],
   display: "swap",
-  variable: "--font-mplus",
+  variable: "--font-kaku",
   // Metric-matched Arial fallback, so swapping in the web font causes no layout shift.
   adjustFontFallback: "Arial",
 });
@@ -60,36 +61,30 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f0e7db" },
-    { media: "(prefers-color-scheme: dark)", color: "#202023" },
+    { media: "(prefers-color-scheme: light)", color: "#f3e6cf" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { site, navItems, cvNavItem, error } = contentFor(lang);
+  const { site, error } = contentFor(lang);
 
   return (
-    <html lang={lang} className={mPlusRounded.variable} suppressHydrationWarning>
+    // The script below may set data-theme before React hydrates.
+    <html lang={lang} className={kaku.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <Providers>
-          <SkipLink />
-          <Navbar site={site} navItems={navItems} cvNavItem={cvNavItem} />
-          <Box
-            as="main"
-            id={MAIN_ID}
-            tabIndex={-1}
-            w="100%"
-            maxW="768px"
-            mx="auto"
-            px="16px"
-            _focus={{ outline: "none" }}
-          >
-            <ErrorCopyProvider value={error}>{children}</ErrorCopyProvider>
-            <Footer />
-          </Box>
-        </Providers>
+        <a className="skip-link" href={`#${MAIN_ID}`}>
+          {site.skipToContent}
+        </a>
+        <Header />
+        <main id={MAIN_ID} tabIndex={-1}>
+          <ErrorCopyProvider value={error}>{children}</ErrorCopyProvider>
+        </main>
         <Analytics />
         <SpeedInsights />
       </body>

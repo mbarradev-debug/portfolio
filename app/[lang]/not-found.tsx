@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Box, Heading, Text } from "@chakra-ui/react";
-import { ButtonLink } from "@/components/ui/button-link";
+import { AppLink } from "@/components/app-link";
 import { getContent } from "@/content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,12 +10,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NotFound() {
   const { notFound } = await getContent();
   return (
-    <Box pt="48px" textAlign="center">
-      <Heading as="h1" fontFamily="heading" fontWeight="800" fontSize="34px" mb="12px">
-        {notFound.heading}
-      </Heading>
-      <Text mb="24px">{notFound.body}</Text>
-      <ButtonLink href={notFound.back.href}>{notFound.back.label}</ButtonLink>
-    </Box>
+    <div className="wide message">
+      <h1>{notFound.heading}</h1>
+      <p>{notFound.body}</p>
+      <div className="actions">
+        <AppLink className="button" href={notFound.back.href}>
+          {notFound.back.label}
+        </AppLink>
+      </div>
+    </div>
   );
 }

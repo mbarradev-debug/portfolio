@@ -21,8 +21,8 @@ const onPreview = (sources: string) => (isPreview ? ` ${sources}` : "");
 /**
  * Content Security Policy without nonces: nonces would force every page to
  * render per request, and the site is fully static. 'unsafe-inline' covers
- * Next's inline bootstrap scripts, the next-themes script and Emotion's
- * inline <style> tags.
+ * Next's inline bootstrap scripts, the theme script (lib/theme-script.ts) and
+ * inline style attributes.
  * Vercel Analytics and Speed Insights load from /_vercel/* in production
  * ('self'); in development they load debug scripts from va.vercel-scripts.com.
  */
@@ -55,10 +55,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: {
-    // Tree-shake Chakra's barrel exports.
-    optimizePackageImports: ["@chakra-ui/react"],
-  },
   async redirects() {
     // Keeps links to the old CV file name working (308, cached by browsers and search engines).
     return [{ source: LEGACY_CV_PATH, destination: CV_FILES.es, permanent: true }];

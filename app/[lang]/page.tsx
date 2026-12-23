@@ -1,16 +1,14 @@
-import { ClientCases } from "@/components/home/client-cases";
-import { Contact } from "@/components/home/contact";
-import { Hero } from "@/components/home/hero";
-import { Hobbies } from "@/components/home/hobbies";
-import { Identity } from "@/components/home/identity";
-import { Intro } from "@/components/home/intro";
-import { IntroGreeting } from "@/components/home/intro-greeting";
-import { Projects } from "@/components/home/projects";
-import { Stack } from "@/components/home/stack";
-import { Timeline } from "@/components/home/timeline";
-import { JsonLd } from "@/components/seo/json-ld";
-import { Section } from "@/components/ui/section";
 import type { Metadata } from "next";
+import { Closing } from "@/components/home/closing";
+import { Education } from "@/components/home/education";
+import { Experience } from "@/components/home/experience";
+import { Extension } from "@/components/home/extension";
+import { Hero } from "@/components/home/hero";
+import { Pulso } from "@/components/home/pulso";
+import { Skill } from "@/components/home/skill";
+import { Tasklane } from "@/components/home/tasklane";
+import { Tools } from "@/components/home/tools";
+import { JsonLd } from "@/components/seo/json-ld";
 import { contentFor } from "@/content";
 import { hasLocale, route } from "@/lib/i18n";
 import { baseOpenGraph, languageAlternates } from "@/lib/metadata";
@@ -41,17 +39,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <JsonLd data={personJsonLd(contentFor(lang), lang)} />
       <Hero />
-      <Section reveal={false}>
-        <IntroGreeting />
-        <Identity />
-      </Section>
-      <Intro />
-      <Projects />
-      <ClientCases />
-      <Timeline />
-      <Stack />
-      <Hobbies />
-      <Contact />
+      <Pulso />
+      <Extension />
+      <Tasklane />
+      <Skill />
+      <Experience />
+      <Education />
+      <Tools />
+      <Closing />
     </>
   );
 }
