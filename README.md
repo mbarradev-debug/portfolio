@@ -1,12 +1,12 @@
 # Miguel Barra — Portfolio
 
 Personal portfolio of Miguel Barra, full stack developer in Santiago de Chile. The site is in Spanish (primary) and English.
-The design comes from the static prototype in `references/portfolio-miguel-barra/` and takes inspiration from [craftz.dog](https://github.com/craftzdog/craftzdog-homepage).
+The approved design for version 1.0 is `references/v1/index.html`: a self-contained page to open in a browser. The site is being moved to it on the `release/v1.0` branch.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **TypeScript** (strict)
-- **Chakra UI v3**: tokens from the prototype, with `_light` / `_dark` values (`lib/theme.ts`)
+- **Chakra UI v3**: tokens with `_light` / `_dark` values (`lib/theme.ts`)
 - **next-themes**: follows the system color scheme and remembers the user's choice in `localStorage` (`theme`)
 - **@react-three/fiber + drei**: renders the voxel hero scene (retro monitor + typing cat) (`components/voxel/`)
 - **motion** (Framer Motion): section and page-entry animations
@@ -70,7 +70,7 @@ lib/
   voxel-monitor.ts   monitor model, palette and screen states (prompt, cursor, smiley)
   voxel-cat.ts       cat + keyboard model, palette and typing paws, in front of the monitor
 public/              CVs, profile photo, Pulso screenshots
-references/          original HTML prototype (reference only; excluded from build, TS and ESLint)
+references/v1/       approved design (reference only; excluded from build, TS and ESLint)
 next.config.ts       security headers (CSP) and the old CV URL redirect
 ```
 
@@ -98,14 +98,6 @@ Run lint, typecheck, test and build before every commit. Never silence a check t
 - The ES | EN switcher keeps the current page and stores `NEXT_LOCALE` for a year.
 - Each page has hreflang alternates (es, en, x-default → es); `sitemap.xml` lists both versions of every route.
 - Every new string goes into **both** `content/es.ts` and `content/en.ts`; the `Content` type makes the build fail if one is missing.
-
-## Deviations from the prototype
-
-- **Light-mode contrast (WCAG AA).** Three light-mode tokens were darkened: link `#3d7aed → #2b5fc4`, button `#319795 → #2C7A7B`, ghost `#2C7A7B → #285E61`. Dark mode is unchanged.
-- **"Siguiente: Pulso UF y Dólar"** links to `/#proyectos` because the extension has no case page yet.
-- **Navbar** is the same on every page. "Proyectos" is highlighted inside `/projects/*`.
-- **Responsive layout** (the prototype is desktop-only). Below 768 px the navbar collapses into a hamburger menu, and below 480 px grids stack into one column.
-- **Hero scene.** The prototype's voxel Andes (`andes-voxel.svg`) was replaced by a voxel retro CRT monitor. Its screen loops between a `>_` prompt with a blinking cursor and a smiley, and stays on the smiley with reduced motion. In front of it, an orange tabby cat seen from behind types on a retro keyboard, its paws tapping in turns (they rest with reduced motion). The beige casing and the cat's fur, cream and nose are new colors. The rest reuses the prototype palette (`#16171a`, `#88ccca` also used for the cat's eyes, `#9AE6B4`, `#3a3c42`).
 
 ## Deploy to Vercel
 

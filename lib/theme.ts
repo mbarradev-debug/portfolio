@@ -2,8 +2,7 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 import { chakraMotionTokens } from "./motion";
 
 /**
- * Design tokens taken from the prototype's CSS variables
- * (references/portfolio-miguel-barra/index.html).
+ * Design tokens of the previous design. Removed once every page uses the new one.
  *
  * Light-mode deviations, made to reach WCAG AA (4.5:1) on #f0e7db:
  * - link:   #3d7aed -> #2b5fc4 (3.30 -> 4.85)
