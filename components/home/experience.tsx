@@ -4,6 +4,8 @@ export async function Experience() {
   const { experience } = (await getContent()).home;
   return (
     <section id={experience.id}>
+      {/* Former anchor of this section: old links keep working. */}
+      <span id="trayectoria" />
       <div className="wide">
         <h2 className="section-title">{experience.heading}</h2>
         <ol className="timeline">
