@@ -2,7 +2,6 @@ import { route } from "@/lib/i18n";
 import {
   CHROME_STORE_URL,
   CV_FILES,
-  EMAIL,
   FIREFOX_ADDON_URL,
   GITHUB_URL,
   LINKEDIN_URL,
@@ -10,8 +9,6 @@ import {
   PULSO_PATH,
   PULSO_SCREENSHOTS,
   PULSO_SITE_URL,
-  STACK_ALSO,
-  STACK_CURRENT,
   TOOLS_ALSO,
   TOOLS_BASE,
   TOOLS_DELIVERY,
@@ -208,180 +205,9 @@ export const es = {
     description:
       "Soy desarrollador full stack en Santiago de Chile. Trabajo con Next.js, NestJS y PostgreSQL. Aquí están mis proyectos, mi experiencia y mi CV.",
     degree: "Ingeniero en Computación e Informática",
-    footer: "© {year} Miguel Barra. Todos los derechos reservados.",
-    themeToggleLabel: "Cambiar tema",
-    menuLabel: "Abrir menú",
     mainNavLabel: "Navegación principal",
     skipToContent: "Saltar al contenido",
-    // Each option is named in its own language (the link carries lang="…").
-    languageSwitcher: { label: "Idioma", es: "Español", en: "English" },
-  },
-
-  navItems: [
-    { label: "Proyectos", href: r("/#proyectos"), activeOn: "/projects" },
-    { label: "Trayectoria", href: r("/#trayectoria") },
-    { label: "Stack", href: r("/#stack") },
-    { label: "GitHub", href: GITHUB_URL, icon: "github", external: true },
-  ],
-
-  cvNavItem: { label: "CV", href: CV_FILES.es, icon: "download" },
-
-  hero: {
-    sceneAlt:
-      "Gato en voxels tecleando frente a un monitor retro con una carita en la pantalla; escena 3D que puedes girar",
-    sceneLoading: "Cargando escena 3D",
-    greeting:
-      "Hola, soy desarrollador full stack y creo aplicaciones web desde Santiago de Chile.",
-    name: "Miguel Barra",
-    role: "Ingeniero en Computación e Informática",
-    tagline: "Desarrollador full stack · React · Next.js · TypeScript",
-    jobTitle: "Desarrollador full stack",
-    availability: "Disponible para nuevas oportunidades",
-    avatarAlt: "Retrato de Miguel Barra",
-  },
-
-  intro: {
-    heading: "Qué hago",
-    body: [
-      "Creo aplicaciones web en producción de punta a punta: desde el modelo de datos y la API hasta la interfaz. Llevo 4 años trabajando para los sectores público, salud y electromovilidad con React, Next.js, TypeScript y Node.js. Hoy construyo microservicios con NestJS y Docker, apoyado a diario en desarrollo con IA. Mi proyecto en producción es ",
-      { text: "Pulso", href: r(PULSO_PATH) },
-      ", un dashboard de indicadores económicos de Chile con API propia sobre la del Banco Central.",
-    ],
-    stats: [
-      { value: "4 años", label: "creando aplicaciones web en producción" },
-      { value: "~19 s → ~0,23 s", label: "de carga en Pulso tras paralelizar las llamadas al Banco Central" },
-      { value: "Sector público", label: "salud y electromovilidad" },
-    ],
-    cta: { label: "Ver proyectos", href: "#proyectos" },
-  },
-
-  projects: {
-    id: "proyectos",
-    heading: "Proyectos destacados",
-    items: [
-      {
-        slug: "tasklane",
-        title: "Tasklane",
-        status: "Proyecto propio",
-        description:
-          "Gestor de tareas con dos microservicios NestJS, cada uno con su base PostgreSQL, y Next.js como BFF; el backend se levanta con Docker Compose.",
-      },
-      {
-        slug: "pulso",
-        title: "Pulso",
-        status: "En producción",
-        description: "Dashboard de indicadores económicos de Chile con API propia sobre la del Banco Central.",
-        href: r(PULSO_PATH),
-      },
-      {
-        slug: "pulso-extension",
-        title: "Pulso UF y Dólar",
-        status: "Publicada",
-        description: "Extensión de navegador de Pulso (WXT), publicada en Chrome Web Store y Firefox Add-ons.",
-      },
-      {
-        slug: "linear-issue-to-pr",
-        title: "linear-issue-to-pr",
-        status: "Publicada",
-        description:
-          "Skill open source para agentes de IA que lleva un issue de Linear hasta un pull request; compatible con Claude Code, Cursor y Codex.",
-      },
-    ],
-  },
-
-  clientCases: {
-    heading: "Problemas que he resuelto",
-    subheading: "Trabajo con clientes, contado por el problema y no por el cargo.",
-    tagsLabel: "Tecnologías",
-    items: [
-      {
-        period: "2024 – 2026",
-        client: "DOM Digital · ITS Solutions, vía Forcast",
-        title: "Planificación de obras municipales: de Microsoft Project a una plataforma web propia",
-        description:
-          "Lideré la migración: definí la arquitectura (Next.js, PostgreSQL, Azure), diseñé el modelo de datos y desarrollé el backend completo (endpoints REST, seguridad y autenticación Firebase), coordinando a un practicante.",
-        tags: ["Next.js", "PostgreSQL", "Azure", "Firebase Auth"],
-      },
-      {
-        period: "2024 – 2026",
-        client: "E-Hive, vía Forcast",
-        title: "Cargar un auto eléctrico escaneando un QR, ahora también desde la web",
-        description:
-          "Llevé a la web en Angular el escaneo QR que solo existía en la app móvil y agregué al microservicio Flask los endpoints REST que validan la patente antes de habilitar la carga.",
-        tags: ["Angular", "Flask", "APIs REST"],
-      },
-      {
-        period: "2021 – 2023",
-        client: "iSalud · Isapre de Codelco, vía Valuesite",
-        title: "Modernizar la sucursal virtual de una Isapre",
-        description:
-          "Modernicé la Sucursal Virtual donde los afiliados gestionan bonos, reembolsos y certificados: reparé el JavaScript que no funcionaba, actualicé Bootstrap y agregué la búsqueda de médicos (por RUT o área médica) y la generación de documentos, con procedimientos almacenados en Oracle PL/SQL y métodos en los microservicios ASP.NET MVC existentes.",
-        tags: ["ASP.NET MVC", "Oracle PL/SQL", "Bootstrap"],
-      },
-    ],
-  },
-
-  timeline: {
-    id: "trayectoria",
-    heading: "Trayectoria",
-    items: [
-      {
-        year: "2021",
-        text: ["Se incorpora a Valuesite como desarrollador full stack y crea soluciones para el sector salud."],
-      },
-      {
-        year: "2023",
-        text: [
-          "Práctica profesional en Ewreka: desarrolla en Flutter el carrito de productos de su app de regalos corporativos y diseña su base de datos junto al equipo.",
-        ],
-      },
-      {
-        year: "2024",
-        text: ["Se suma a Forcast, consultora de desarrollo de software, como desarrollador full stack."],
-      },
-      {
-        year: "2025",
-        text: ["Se titula de Ingeniería en Computación e Informática en la Universidad Andrés Bello."],
-      },
-      {
-        year: "Hoy",
-        text: [
-          "Construye proyectos propios como ",
-          { text: "Pulso", href: r(PULSO_PATH) },
-          " y Tasklane, y busca su próximo equipo.",
-        ],
-      },
-    ],
-  },
-
-  stack: {
-    id: "stack",
-    heading: "Stack",
-    groups: [
-      { label: "Con lo que construyo hoy", variant: "primary", items: STACK_CURRENT },
-      { label: "También lo he llevado a producción", variant: "secondary", items: STACK_ALSO },
-    ],
-  },
-
-  hobbies: {
-    heading: "Fuera del código",
-    body: "Guitarra, subir cerros en Santiago y el cine de terror japonés de los 2000, mientras más found footage, mejor.",
-  },
-
-  contact: {
-    id: "contacto",
-    heading: "En la web",
-    links: [
-      { label: "@mbarradev-debug", href: GITHUB_URL, icon: "github" },
-      { label: "in/miguelbarrarios", href: LINKEDIN_URL, icon: "linkedin" },
-      { label: EMAIL, href: `mailto:${EMAIL}`, icon: "mail" },
-    ],
-    cta: {
-      heading: "¿Conversamos?",
-      body: "Si buscas un desarrollador full stack que lleve aplicaciones web a producción, escríbeme.",
-      primary: { label: "Descargar CV (PDF)", href: CV_FILES.es },
-      secondary: { label: "Escríbeme", href: `mailto:${EMAIL}` },
-    },
+    languageLabel: "Idioma",
   },
 
   notFound: {

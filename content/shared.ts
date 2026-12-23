@@ -29,9 +29,6 @@ export const CV_FILES = {
 /** Former CV URL, already shared; next.config.ts redirects it permanently to the Spanish CV. */
 export const LEGACY_CV_PATH = "/cv-miguel-barra-es.pdf";
 
-/** Profile photo in public/ (square). */
-export const AVATAR = { src: "/avatar.png" } as const;
-
 /** Screenshot files and sizes; only the alt text is translated. */
 export const PULSO_SCREENSHOTS = {
   main: { src: "/pulso-dashboard.png", width: 2208, height: 1200 },
@@ -41,36 +38,6 @@ export const PULSO_SCREENSHOTS = {
 
 /** Popup of the browser extension. */
 export const EXTENSION_SCREENSHOT = { src: "/pulso-extension.png", width: 336, height: 700 } as const;
-
-/** Technologies are proper names: identical in both languages. */
-export const STACK_CURRENT = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "NestJS",
-  "PostgreSQL",
-  "Docker",
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Supabase",
-  "Prisma",
-  "Vercel",
-  "GitHub Actions",
-] as const;
-
-export const STACK_ALSO = [
-  "Angular",
-  "Python",
-  "Flask",
-  "ASP.NET MVC",
-  "Oracle PL/SQL",
-  "Firebase Auth",
-  "Azure",
-  "GCP",
-  "Flutter",
-  "Ionic",
-] as const;
 
 /** Tools whose name is the same in both languages, in the order of the approved design. */
 export const TOOLS_BASE: readonly Tool[] = [

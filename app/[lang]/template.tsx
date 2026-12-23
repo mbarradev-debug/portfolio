@@ -9,9 +9,8 @@ let initialPath: string | null = null;
 let hasNavigated = false;
 
 /**
- * Remounts on every navigation. The page's enter animation is the sections'
- * own reveal (one animation layer), so this template only restores focus and
- * scroll: keyboard and screen-reader users land on the new page's content.
+ * Remounts on every navigation and restores focus and scroll, so keyboard and
+ * screen-reader users land on the new page's content.
  */
 export default function Template({ children }: { children: ReactNode }) {
   const pathname = usePathname();

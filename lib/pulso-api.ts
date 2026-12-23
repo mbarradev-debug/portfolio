@@ -29,7 +29,7 @@ async function getJson(path: string): Promise<unknown> {
 }
 
 /** Checks one { fecha, valor } from the API. Throws if the shape changed. */
-export function toDayValue(item: unknown): DayValue {
+function toDayValue(item: unknown): DayValue {
   const { fecha, valor } = (item ?? {}) as { fecha?: unknown; valor?: unknown };
   if (typeof fecha !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(fecha)) throw new Error("Pulso API: bad date");
   if (typeof valor !== "number" || !Number.isFinite(valor) || valor <= 0) throw new Error("Pulso API: bad value");
