@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Closing } from "@/components/home/closing";
+import { Education } from "@/components/home/education";
+import { Experience } from "@/components/home/experience";
 import { Extension } from "@/components/home/extension";
 import { Hero } from "@/components/home/hero";
 import { Pulso } from "@/components/home/pulso";
 import { Skill } from "@/components/home/skill";
 import { Tasklane } from "@/components/home/tasklane";
+import { Tools } from "@/components/home/tools";
 import { JsonLd } from "@/components/seo/json-ld";
 import { contentFor } from "@/content";
 import { hasLocale, route } from "@/lib/i18n";
@@ -40,6 +43,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Extension />
       <Tasklane />
       <Skill />
+      <Experience />
+      <Education />
+      <Tools />
       <Closing />
     </>
   );
