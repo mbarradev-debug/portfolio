@@ -207,7 +207,8 @@ export const en = {
     lang: "en",
     title: "Miguel Barra · Full stack developer",
     description:
-      "Full stack developer in Santiago, Chile, with 4 years building production web applications with React, Next.js, TypeScript and Node.js.",
+      "I'm a full stack developer in Santiago, Chile. I work with Next.js, NestJS and PostgreSQL. Here are my projects, my experience and my CV.",
+    degree: "Computer and Informatics Engineer",
     footer: "© {year} Miguel Barra. All rights reserved.",
     themeToggleLabel: "Toggle theme",
     menuLabel: "Open menu",

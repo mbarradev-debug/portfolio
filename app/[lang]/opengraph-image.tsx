@@ -1,6 +1,6 @@
 import { contentFor } from "@/content/dictionaries";
 import { defaultLocale, hasLocale, type Locale } from "@/lib/i18n";
-import { ogColors, ogContentType, ogSize, renderOgImage } from "@/lib/og-image";
+import { OgRidge, ogContentType, ogSize, renderOgImage } from "@/lib/og-image";
 
 type Params = { lang: string };
 const localeOf = async (params: Params | Promise<Params>): Promise<Locale> => {
@@ -15,11 +15,6 @@ export async function generateImageMetadata({ params }: { params: Params | Promi
 }
 
 export default async function Image({ params }: { params: Params | Promise<Params> }) {
-  const { site, hero } = contentFor(await localeOf(params));
-  return renderOgImage({
-    kicker: site.name,
-    title: hero.name,
-    subtitle: hero.role,
-    highlight: <div style={{ fontSize: 30, fontWeight: 700, color: ogColors.brand }}>{hero.tagline}</div>,
-  });
+  const { site, home } = contentFor(await localeOf(params));
+  return renderOgImage({ title: site.name, subtitle: home.hero.role, children: <OgRidge /> });
 }

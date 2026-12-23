@@ -1,5 +1,5 @@
 import type { Content } from "@/content/types";
-import { AVATAR, EMAIL, GITHUB_URL, LINKEDIN_URL, PULSO_PATH, PULSO_SITE_URL, UNIVERSITY } from "@/content/shared";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, PULSO_PATH, PULSO_SITE_URL, TOOLS_BASE, UNIVERSITY } from "@/content/shared";
 import { route, type Locale } from "./i18n";
 import { siteUrl } from "./site-url";
 
@@ -8,21 +8,20 @@ import { siteUrl } from "./site-url";
 const PERSON_ID = `${siteUrl}/#person`;
 
 export function personJsonLd(content: Content, locale: Locale) {
-  const { site, hero, stack } = content;
+  const { site, home } = content;
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": PERSON_ID,
     name: site.name,
     url: `${siteUrl}${route(locale, "/")}`,
-    jobTitle: hero.jobTitle,
+    jobTitle: home.hero.role,
     description: site.description,
-    image: `${siteUrl}${AVATAR.src}`,
     email: `mailto:${EMAIL}`,
     address: { "@type": "PostalAddress", addressLocality: "Santiago", addressCountry: "CL" },
-    hasCredential: { "@type": "EducationalOccupationalCredential", name: hero.role },
+    hasCredential: { "@type": "EducationalOccupationalCredential", name: site.degree },
     alumniOf: { "@type": "CollegeOrUniversity", name: UNIVERSITY },
-    knowsAbout: stack.groups[0]?.items ?? [],
+    knowsAbout: TOOLS_BASE.map((tool) => tool.label),
     sameAs: [GITHUB_URL, LINKEDIN_URL],
   };
 }
