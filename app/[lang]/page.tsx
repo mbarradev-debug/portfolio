@@ -3,6 +3,8 @@ import { Closing } from "@/components/home/closing";
 import { Extension } from "@/components/home/extension";
 import { Hero } from "@/components/home/hero";
 import { Pulso } from "@/components/home/pulso";
+import { Skill } from "@/components/home/skill";
+import { Tasklane } from "@/components/home/tasklane";
 import { JsonLd } from "@/components/seo/json-ld";
 import { contentFor } from "@/content";
 import { hasLocale, route } from "@/lib/i18n";
@@ -36,6 +38,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Hero />
       <Pulso />
       <Extension />
+      <Tasklane />
+      <Skill />
       <Closing />
     </>
   );
