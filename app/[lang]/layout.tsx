@@ -17,6 +17,7 @@ import "@/styles/header.css";
 import "@/styles/hero.css";
 import "@/styles/projects.css";
 import "@/styles/experience.css";
+import "@/styles/case.css";
 import "@/styles/closing.css";
 
 /** Zen Kaku Gothic New, self-hosted as its Latin subset (license in app/fonts/). */

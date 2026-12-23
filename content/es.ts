@@ -398,58 +398,44 @@ export const es = {
   },
 
   pulsoCase: {
-    metaTitle: "Pulso",
+    title: "Pulso",
+    subtitle: "Indicadores económicos de Chile",
+    summary: "Pulso muestra la UF, el dólar y otros ocho indicadores de Chile. Funciona con una API que programé sobre la del Banco Central.",
     metaDescription:
-      "Caso de estudio de Pulso, dashboard de indicadores económicos de Chile con API propia sobre la del Banco Central: la carga bajó de ~19 s a ~0,23 s al paralelizar sus 10 llamadas.",
-    breadcrumb: {
-      label: "Ruta de navegación",
-      parent: "Proyectos",
-      parentHref: r("/#proyectos"),
-      current: "Pulso",
-    },
-    status: "En producción",
-    title: "Dashboard de indicadores económicos de Chile",
-    summary:
-      "Pulso es un dashboard de indicadores económicos de Chile que funciona sobre una API propia, construida encima de la del Banco Central de Chile.",
-    meta: [
-      { label: "Sitio", value: "pulso-cyan-zeta.vercel.app ↗", href: PULSO_SITE_URL },
-      { label: "Stack", value: "Next.js 16, React 19, TypeScript, SWR, Chart.js" },
-      { label: "Calidad", value: "Vitest, Playwright (E2E), CI en GitHub Actions, despliegue en Vercel" },
+      "Cómo hice Pulso, el sitio que muestra la UF, el dólar y otros ocho indicadores de Chile, y cómo bajé su carga de ~19 s a ~0,23 s.",
+    links: [
+      { label: "Abrir Pulso", href: PULSO_SITE_URL },
+      { label: "Ver el código", href: PUBLIC_REPOS.pulso },
     ],
     screenshots: {
       main: {
         ...PULSO_SCREENSHOTS.main,
-        alt: "Dashboard de Pulso: gráfico del dólar observado en el último mes y grilla con los indicadores económicos de Chile.",
+        alt: "Pulso: gráfico del dólar observado en el último mes y los indicadores económicos de Chile.",
       },
       chart: {
         ...PULSO_SCREENSHOTS.chart,
-        alt: "Gráfico histórico de Pulso con la evolución del dólar observado en el último mes y filtros de 1 mes, 1 año y 2 años.",
+        alt: "Gráfico de Pulso con el dólar observado en el último mes y botones para ver 1 mes, 1 año o 2 años.",
       },
       converter: {
         ...PULSO_SCREENSHOTS.converter,
-        alt: "Conversor de Pulso: 100.000 pesos chilenos equivalen a 2,4381 UF.",
+        alt: "Conversor de Pulso: 100.000 pesos chilenos equivalen a 2,403 UF.",
       },
     },
     problem: {
       heading: "El problema",
-      body: "La primera versión dependía de mindicador.cl, que resultó inestable en producción.",
+      body: ["La primera versión dependía de mindicador.cl, que resultó inestable en producción."],
     },
     decision: {
       heading: "La decisión",
-      body: "Reemplacé mindicador.cl por una API propia sobre la del Banco Central de Chile, con cache y fallback por indicador. En el camino resolví dos particularidades de esa API:",
-      findings: [
-        { title: "ISO-8859-1", description: "Sus respuestas vienen en esta codificación y hubo que resolverla." },
-        { title: "Errores en el body", description: "Los errores llegan en el cuerpo de la respuesta." },
+      body: [
+        "Reemplacé mindicador.cl por una API propia sobre la del Banco Central, con caché y un respaldo por indicador.",
+        "Esa API tenía dos particularidades que resolví: responde en ISO-8859-1 y avisa los errores en el cuerpo de la respuesta.",
       ],
     },
     result: {
       heading: "El resultado",
-      before: "~19 s",
-      after: "~0,23 s",
-      body: "Al paralelizar sus 10 llamadas a la API del Banco Central, la carga bajó de ~19 s a ~0,23 s.",
+      body: ["Ahora hago las 10 llamadas a la API del Banco Central en paralelo."],
     },
-    back: { label: "‹ Volver al inicio", href: r("/") },
-    /** The extension has no case page yet, so "next" points to the projects list. */
-    next: { label: "Siguiente: Pulso UF y Dólar", href: r("/#proyectos") },
+    back: { label: "Volver a los proyectos", href: r("/#proyectos") },
   },
 } satisfies Content;

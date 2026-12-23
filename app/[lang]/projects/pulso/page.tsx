@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { CaseFooter } from "@/components/pulso/case-footer";
-import { CaseHeader } from "@/components/pulso/case-header";
-import { Decision, Problem, Result, Screenshots } from "@/components/pulso/case-body";
-import { Box } from "@chakra-ui/react";
-import { Providers } from "@/components/providers";
-import { Screenshot } from "@/components/ui/screenshot";
-import { Section } from "@/components/ui/section";
+import Image from "next/image";
+import { AppLink } from "@/components/app-link";
+import { Footer } from "@/components/layout/footer";
+import { LinkList } from "@/components/link-list";
+import { LoadTimes } from "@/components/load-times";
 import { JsonLd } from "@/components/seo/json-ld";
-import { contentFor, getContent } from "@/content";
+import { contentFor } from "@/content";
 import { PULSO_PATH } from "@/content/shared";
+import type { CaseSection } from "@/content/types";
 import { hasLocale, route } from "@/lib/i18n";
 import { baseOpenGraph, languageAlternates, twitterCard } from "@/lib/metadata";
 import { pulsoJsonLd } from "@/lib/structured-data";
@@ -19,9 +18,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/p
   const content = contentFor(lang);
   const { site, pulsoCase } = content;
   const alternates = languageAlternates(lang, PULSO_PATH);
-  const title = `${pulsoCase.metaTitle} · ${site.name}`;
+  const title = `${pulsoCase.title} · ${site.name}`;
   return {
-    title: pulsoCase.metaTitle,
+    title: pulsoCase.title,
     description: pulsoCase.metaDescription,
     alternates,
     openGraph: {
@@ -39,26 +38,62 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/p
 export default async function PulsoPage({ params }: PageProps<"/[lang]/projects/pulso">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return null;
-  const content = await getContent();
-  const { pulsoCase } = content;
+  const content = contentFor(lang);
+  const { home, pulsoCase } = content;
+  const { main, chart, converter } = pulsoCase.screenshots;
+  const [open, ...links] = pulsoCase.links;
+
   return (
-    // The previous design, until this page moves to the new one.
-    <Providers>
-      <Box maxW="768px" mx="auto" px="16px" pt="80px">
+    <>
       <JsonLd data={pulsoJsonLd(content, lang)} />
-      <Section reveal={false} pt="48px">
-        <CaseHeader />
-      </Section>
-      {/* Visible from the server HTML: this screenshot is the LCP element on mobile. */}
-      <Section reveal={false} mt="32px">
-        <Screenshot image={pulsoCase.screenshots.main} sizes="(max-width: 768px) 100vw, 736px" eager />
-      </Section>
-      <Problem />
-      <Decision />
-      <Result />
-      <Screenshots />
-      <CaseFooter />
-      </Box>
-    </Providers>
+      <article className="wide case">
+        <h1>
+          <span>
+            {pulsoCase.title}
+            <span className="visually-hidden">: </span>
+          </span>
+          <span className="role">{pulsoCase.subtitle}</span>
+        </h1>
+        <p className="lead">{pulsoCase.summary}</p>
+        <div className="actions">
+          <AppLink className="button" href={open.href}>
+            {open.label}
+          </AppLink>
+          {links.map((link) => (
+            <AppLink key={link.href} href={link.href}>
+              {link.label}
+            </AppLink>
+          ))}
+        </div>
+        <Image className="screenshot" {...main} alt={main.alt} sizes="(max-width: 820px) max(442px, 100vw), 1040px" preload />
+        <Text section={pulsoCase.problem} />
+        <Text section={pulsoCase.decision}>
+          <p className="tech muted">{home.pulso.tech}</p>
+        </Text>
+        <Text section={pulsoCase.result} />
+        <LoadTimes />
+        <div className="gallery">
+          {[chart, converter].map((image) => (
+            <Image key={image.src} {...image} alt={image.alt} sizes="(max-width: 820px) 100vw, 508px" />
+          ))}
+        </div>
+        <LinkList links={[pulsoCase.back]} />
+      </article>
+      <Footer />
+    </>
+  );
+}
+
+function Text({ section, children }: { section: CaseSection; children?: React.ReactNode }) {
+  return (
+    <section className="pair">
+      <h2>{section.heading}</h2>
+      <div>
+        {section.body.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        {children}
+      </div>
+    </section>
   );
 }

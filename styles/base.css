@@ -59,6 +59,16 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+/* Name on one line, what it is on the next. */
+h1 > span {
+  display: block;
+}
+
+h1 .role {
+  font-weight: 400;
+  color: var(--muted);
+}
+
 h2 {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   line-height: 1.2;

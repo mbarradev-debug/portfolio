@@ -12,20 +12,19 @@ const localeOf = async (params: Params | Promise<Params>): Promise<Locale> => {
 export async function generateImageMetadata({ params }: { params: Params | Promise<Params> }) {
   const { pulsoCase } = contentFor(await localeOf(params));
   return [
-    { id: "card", alt: `${pulsoCase.metaTitle} · ${pulsoCase.title}`, size: ogSize, contentType: ogContentType },
+    { id: "card", alt: `${pulsoCase.title} · ${pulsoCase.subtitle}`, size: ogSize, contentType: ogContentType },
   ];
 }
 
 export default async function Image({ params }: { params: Params | Promise<Params> }) {
-  const { site, pulsoCase } = contentFor(await localeOf(params));
-  const { breadcrumb, result } = pulsoCase;
+  const { site, home, pulsoCase } = contentFor(await localeOf(params));
   return renderOgImage({
-    kicker: `${site.name} · ${breadcrumb.parent} › ${breadcrumb.current}`,
-    title: pulsoCase.title,
+    kicker: `${site.name} · ${pulsoCase.title}`,
+    title: pulsoCase.subtitle,
     highlight: (
       <div style={{ display: "flex", alignItems: "baseline", gap: 24, fontWeight: 800 }}>
-        <span style={{ fontSize: 44, color: ogColors.muted, textDecoration: "line-through" }}>{result.before}</span>
-        <span style={{ fontSize: 72, color: ogColors.accent }}>{result.after}</span>
+        <span style={{ fontSize: 44, color: ogColors.muted, textDecoration: "line-through" }}>{home.pulso.before.value}</span>
+        <span style={{ fontSize: 72, color: ogColors.accent }}>{home.pulso.after.value}</span>
       </div>
     ),
   });

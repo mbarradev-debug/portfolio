@@ -269,18 +269,23 @@ export interface Content {
   /** Fallback for unexpected runtime errors (app/[lang]/error.tsx). */
   error: { heading: string; body: string; retry: string; back: LinkText };
   pulsoCase: {
-    metaTitle: string;
-    metaDescription: string;
-    breadcrumb: { label: string; parent: string; parentHref: string; current: string };
-    status: string;
     title: string;
+    subtitle: string;
     summary: string;
-    meta: readonly CaseMeta[];
+    metaDescription: string;
+    /** The first one is the main button. */
+    links: readonly LinkText[];
     screenshots: { main: Screenshot; chart: Screenshot; converter: Screenshot };
-    problem: { heading: string; body: string };
-    decision: { heading: string; body: string; findings: readonly Finding[] };
-    result: { heading: string; before: string; after: string; body: string };
+    problem: CaseSection;
+    decision: CaseSection;
+    /** Shown with the load times of the home page. */
+    result: CaseSection;
     back: LinkText;
-    next: LinkText;
   };
+}
+
+export interface CaseSection {
+  heading: string;
+  /** One string per paragraph. */
+  body: readonly string[];
 }

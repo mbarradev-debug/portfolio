@@ -32,15 +32,15 @@ export function pulsoJsonLd(content: Content, locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    name: pulsoCase.title,
-    headline: pulsoCase.title,
+    name: `${pulsoCase.title}: ${pulsoCase.subtitle}`,
+    headline: `${pulsoCase.title}: ${pulsoCase.subtitle}`,
     description: pulsoCase.metaDescription,
     url: `${siteUrl}${route(locale, PULSO_PATH)}`,
     inLanguage: locale,
     author: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: `${siteUrl}${route(locale, "/")}` },
     about: {
       "@type": "SoftwareApplication",
-      name: pulsoCase.metaTitle,
+      name: pulsoCase.title,
       description: pulsoCase.summary,
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",

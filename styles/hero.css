@@ -11,15 +11,6 @@
   padding-top: clamp(28px, 6svh, 72px);
 }
 
-.hero h1 > span {
-  display: block;
-}
-
-.hero .role {
-  font-weight: 400;
-  color: var(--muted);
-}
-
 .ridge {
   position: relative;
   /* cqw and cqh below are 1% of the ridge's width and height. */
