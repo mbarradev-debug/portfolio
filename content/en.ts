@@ -398,58 +398,44 @@ export const en = {
   },
 
   pulsoCase: {
-    metaTitle: "Pulso",
+    title: "Pulso",
+    subtitle: "Chile's economic indicators",
+    summary: "Pulso shows the UF, the dollar and eight other Chilean indicators. It runs on an API I built on top of the Central Bank's.",
     metaDescription:
-      "Case study of Pulso, a dashboard of Chilean economic indicators with its own API on top of the Central Bank's: load time dropped from ~19 s to ~0.23 s by parallelizing its 10 calls.",
-    breadcrumb: {
-      label: "Breadcrumb",
-      parent: "Projects",
-      parentHref: r("/#projects"),
-      current: "Pulso",
-    },
-    status: "In production",
-    title: "Chilean economic indicators dashboard",
-    summary:
-      "Pulso is a dashboard of Chilean economic indicators that runs on its own API, built on top of the Central Bank of Chile's.",
-    meta: [
-      { label: "Site", value: "pulso-cyan-zeta.vercel.app ↗", href: PULSO_SITE_URL },
-      { label: "Stack", value: "Next.js 16, React 19, TypeScript, SWR, Chart.js" },
-      { label: "Quality", value: "Vitest, Playwright (E2E), CI on GitHub Actions, deployed on Vercel" },
+      "How I built Pulso, a site that shows the UF, the dollar and eight other Chilean indicators, and cut its load time from ~19 s to ~0.23 s.",
+    links: [
+      { label: "Open Pulso", href: PULSO_SITE_URL },
+      { label: "See the code", href: PUBLIC_REPOS.pulso },
     ],
     screenshots: {
       main: {
         ...PULSO_SCREENSHOTS.main,
-        alt: "Pulso dashboard (interface in Spanish): chart of the observed dollar rate over the last month and a grid with Chile's economic indicators.",
+        alt: "Pulso, in Spanish: chart of the observed dollar rate over the last month and Chile's economic indicators.",
       },
       chart: {
         ...PULSO_SCREENSHOTS.chart,
-        alt: "Pulso historical chart showing the observed dollar rate over the last month, with 1-month, 1-year and 2-year filters.",
+        alt: "Pulso chart with the observed dollar rate over the last month and buttons for 1 month, 1 year or 2 years.",
       },
       converter: {
         ...PULSO_SCREENSHOTS.converter,
-        alt: "Pulso converter: 100,000 Chilean pesos equal 2.4381 UF.",
+        alt: "Pulso converter, in Spanish: 100,000 Chilean pesos equal 2.403 UF.",
       },
     },
     problem: {
       heading: "The problem",
-      body: "The first version relied on mindicador.cl, which proved unreliable in production.",
+      body: ["The first version relied on mindicador.cl, which proved unreliable in production."],
     },
     decision: {
       heading: "The decision",
-      body: "I replaced mindicador.cl with my own API on top of the Central Bank of Chile's, with caching and a per-indicator fallback. Along the way I handled two quirks of that API:",
-      findings: [
-        { title: "ISO-8859-1", description: "Its responses come in this encoding, which had to be handled." },
-        { title: "Body-only errors", description: "Errors are reported in the response body." },
+      body: [
+        "I replaced mindicador.cl with my own API on top of the Central Bank's, with caching and a fallback for each indicator.",
+        "That API had two quirks I had to handle: it answers in ISO-8859-1 and reports errors in the response body.",
       ],
     },
     result: {
       heading: "The result",
-      before: "~19 s",
-      after: "~0.23 s",
-      body: "Parallelizing its 10 calls to the Central Bank API cut load time from ~19 s to ~0.23 s.",
+      body: ["Now I make the 10 calls to the Central Bank API in parallel."],
     },
-    back: { label: "‹ Back to home", href: r("/") },
-    /** The extension has no case page yet, so "next" points to the projects list. */
-    next: { label: "Next: Pulso UF y Dólar", href: r("/#projects") },
+    back: { label: "Back to projects", href: r("/#projects") },
   },
 } satisfies Content;

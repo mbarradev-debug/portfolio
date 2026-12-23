@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LoadTimes } from "@/components/load-times";
 import { LinkList } from "@/components/link-list";
 import { getContent } from "@/content";
 import { PULSO_SCREENSHOTS } from "@/content/shared";
@@ -20,18 +21,7 @@ export async function Pulso() {
             <LinkList links={pulso.links} />
           </div>
         </div>
-        <ol className="times" aria-label={pulso.timesLabel}>
-          <li>
-            <b>{pulso.before.value}</b>
-            <span className="bar" />
-            <span className="muted">{pulso.before.label}</span>
-          </li>
-          <li>
-            <b>{pulso.after.value}</b>
-            <span className="bar now" />
-            <span className="muted">{pulso.after.label}</span>
-          </li>
-        </ol>
+        <LoadTimes />
         <Image
           className="screenshot"
           {...PULSO_SCREENSHOTS.main}
