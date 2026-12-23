@@ -1,18 +1,24 @@
 # Miguel Barra — Portfolio
 
 Personal portfolio of Miguel Barra, full stack developer in Santiago de Chile. The site is in Spanish (primary) and English.
-The approved design for version 1.0 is `references/v1/index.html`: a self-contained page to open in a browser. The site is being moved to it on the `release/v1.0` branch.
+The design is `references/v1/index.html`: a self-contained page to open in a browser.
 
 ## Stack
 
-- **Next.js 16** (App Router) + **TypeScript** (strict)
-- **Chakra UI v3**: tokens with `_light` / `_dark` values (`lib/theme.ts`)
-- **next-themes**: follows the system color scheme and remembers the user's choice in `localStorage` (`theme`)
-- **@react-three/fiber + drei**: renders the voxel hero scene (retro monitor + typing cat) (`components/voxel/`)
-- **motion** (Framer Motion): section and page-entry animations
-- **next/font/local**: M PLUS Rounded 1c, self-hosted Latin subset for weights 700 and 800 (`app/fonts/`, SIL OFL 1.1)
+- **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict)
+- **Plain CSS** in `styles/`, one file per area. Colors are `light-dark()` variables in `styles/tokens.css`: the theme follows the system unless the visitor picks one
+- **next/font/local**: Zen Kaku Gothic New, self-hosted Latin subset (`app/fonts/`, SIL OFL 1.1)
 - **Vercel Analytics + Speed Insights**
-- **Vitest**: unit tests for content, helpers and config (`*.test.ts`, Node environment)
+- **Vitest**: unit tests (`*.test.ts`, next to the code they cover)
+
+## The ridge
+
+The ridge in the hero is the year's dollar rate, from the public API of [Pulso](https://github.com/mbarradev-debug/pulso).
+
+- `lib/pulso-api.ts` reads it on the server and refreshes it every hour. If the API fails, answers something unexpected or takes more than 5 s, the page shows `lib/pulso-saved.json` with its date.
+- In early January, while the new year has fewer than 20 days of data, the previous year stays.
+- `lib/ridge.ts` turns the series into a curve, and `components/home/dollar-ridge.tsx` is the control (mouse, touch and keyboard).
+- The ridges behind it and the ones in the closing section are fixed drawings.
 
 ## Content source of truth: the CV
 
@@ -26,15 +32,16 @@ Where the profile lives:
 
 | Section | Where |
 |---|---|
-| Title, description (metadata, OG, JSON-LD) | `site` in `content/es.ts` / `content/en.ts`; JSON-LD in `lib/structured-data.ts` |
-| Name, degree, tagline, availability, photo alt | `hero` |
-| "Qué hago" paragraph and stats | `intro` |
-| Featured projects | `projects` (+ thumbnails in `components/home/project-thumbnails.tsx`, mapped by slug in `projects.tsx`) |
-| Client work | `clientCases` |
-| Timeline | `timeline` |
-| Stack | `STACK_CURRENT` / `STACK_ALSO` in `content/shared.ts` |
-| Contact (email, GitHub, LinkedIn) | `content/shared.ts` + `contact` |
-| Pulso case study | `pulsoCase` |
+| Title, description, degree (metadata, OG, JSON-LD) | `site`; JSON-LD in `lib/structured-data.ts` |
+| Hero | `home.hero`, `home.ridge` |
+| Pulso and its extension | `home.pulso`, `home.extension` |
+| Tasklane, linear-issue-to-pr | `home.tasklane`, `home.skill` |
+| Experience, education | `home.experience`, `home.education` |
+| What I work with | `TOOLS_*` in `content/shared.ts` + `home.tools` |
+| Contact | `home.closing`; email and profiles in `content/shared.ts` |
+| Pulso case page | `pulsoCase` |
+
+Keys are in `content/es.ts` and `content/en.ts`. A test compares the Spanish home page with the approved design word for word, so an intended change of copy also needs that test updated.
 
 ### Updating the CV
 
@@ -48,36 +55,36 @@ Where the profile lives:
 proxy.ts             redirects unprefixed URLs to /es or /en (cookie > Accept-Language > Spanish)
 app/
   [lang]/            routes per language: /es, /en, /{lang}/projects/pulso, OG images, 404, error.tsx
-  global-error.tsx   bilingual fallback when the root layout fails (no Chakra, no dictionaries)
+  global-error.tsx   bilingual fallback when the root layout fails (inline styles, no dictionaries)
   sitemap.ts, robots.ts, icon.svg, fonts/
 content/
   types.ts           Content type every language must satisfy
-  es.ts, en.ts       ALL site copy per language, UI strings included — edit text here
-  shared.ts          data that isn't translated (URLs, email, stack names, files)
-  content.test.ts    es/en parity, locale-prefixed links, files referenced from public/
+  es.ts, en.ts       ALL site copy per language, UI strings included: edit text here
+  shared.ts          data that isn't translated (URLs, email, tool names, files)
 components/
-  layout/            navbar (with mobile menu), language switcher, theme toggle, footer, skip link, error copy context
-  home/              home page sections
-  pulso/             Pulso case study sections
-  ui/                shared building blocks (Section, headings, links, badges, screenshots)
-  voxel/             3D scene: retro CRT monitor with an animated screen and a cat typing in front of it (InstancedMesh + orthographic isometric camera); left out when WebGL is unavailable
+  layout/            header, language switcher, theme toggle, footer, error copy context
+  home/              one component per section of the home page
+  *.tsx              pieces shared by several sections
 lib/
   i18n.ts            locales, default locale, cookie name, path and Accept-Language helpers
+  pulso-api.ts       dollar rate and UF, with the saved fallback (pulso-saved.json)
+  ridge.ts           shape of the ridge
+  theme-script.ts    applies a saved theme before the first paint
   metadata.ts        shared Open Graph fields and hreflang alternates
-  structured-data.ts JSON-LD (Person, Pulso case study)
-  og-image.tsx       shared 1200×630 Open Graph card
-  theme.ts           Chakra system and color tokens
-  voxel-monitor.ts   monitor model, palette and screen states (prompt, cursor, smiley)
-  voxel-cat.ts       cat + keyboard model, palette and typing paws, in front of the monitor
-public/              CVs, profile photo, Pulso screenshots
+  structured-data.ts JSON-LD (Person, Pulso case page)
+  og-image.tsx       1200×630 share images
+styles/              tokens, base and one file per area
+public/              CVs and screenshots
 references/v1/       approved design (reference only; excluded from build, TS and ESLint)
 next.config.ts       security headers (CSP) and the old CV URL redirect
 ```
 
 ## Development
 
+Node 24 (`.nvmrc`).
+
 ```bash
-npm install
+npm ci
 npm run dev     # http://localhost:3000
 npm run lint
 npm run typecheck   # next typegen + tsc, no build needed
@@ -89,8 +96,7 @@ Run lint, typecheck, test and build before every commit. Never silence a check t
 
 ## Images
 
-- Profile photo: `public/avatar.png` (square; path in `AVATAR`, `content/shared.ts`; alt text in `hero.avatarAlt`). `next/image` serves a resized copy inside the 100 px circle.
-- Pulso screenshots: `public/pulso-*.png` (sizes in `content/shared.ts`, alt text per language in `pulsoCase.screenshots`).
+Pulso screenshots: `public/pulso-*.png` (sizes in `content/shared.ts`, alt text per language in the dictionaries). When you replace one, check that its alt text still matches: the converter's quotes the result on screen.
 
 ## Languages
 
